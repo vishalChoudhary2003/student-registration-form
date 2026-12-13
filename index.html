@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive student registration form built with HTML, CSS and JavaScript.">
+  <title>Student Registration Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fb;
+      color: #202938;
+    }
+    .container {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 32px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(24, 39, 75, .08);
+    }
+    header { margin-bottom: 28px; text-align: center; }
+    h1 { margin: 0 0 8px; color: #183b68; font-size: 28px; }
+    header p { margin: 0; color: #687386; }
+    fieldset {
+      margin: 0 0 22px;
+      padding: 20px;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+    }
+    legend { padding: 0 8px; color: #24558d; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 14px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: #202938;
+      font: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #b7d4f5;
+      border-color: #3478bd;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    .actions { display: flex; gap: 12px; justify-content: flex-end; }
+    button {
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit { background: #245f9e; color: white; }
+    .reset { background: #e8edf4; color: #344256; }
+    button:hover { filter: brightness(.96); }
+    #message { margin-top: 18px; text-align: center; font-weight: 600; }
+    #message.success { color: #167342; }
+    #message.error { color: #b42318; }
+    @media (max-width: 560px) {
+      .container { padding: 22px 16px; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+      .actions { flex-direction: column-reverse; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Student Registration Form</h1>
+      <p>Please fill in the details below to complete your registration.</p>
+    </header>
+
+    <form id="studentForm">
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" placeholder="Calculated automatically" readonly>
+          </div>
+          <div class="field">
+            <label for="gender">Gender *</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact Information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter phone number" pattern="[0-9+() -]{7,20}" required>
+          </div>
+          <div class="field full">
+            <label for="address">Address *</label>
+            <textarea id="address" name="address" placeholder="Enter your full address" required></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="studentId">Student ID / Roll Number</label>
+            <input type="text" id="studentId" name="studentId" placeholder="Enter student ID">
+          </div>
+          <div class="field">
+            <label for="course">Course *</label>
+            <input type="text" id="course" name="course" placeholder="e.g. Computer Engineering" required>
+          </div>
+          <div class="field">
+            <label for="year">Academic Year *</label>
+            <select id="year" name="year" required>
+              <option value="">Select academic year</option>
+              <option>First Year</option>
+              <option>Second Year</option>
+              <option>Third Year</option>
+              <option>Fourth Year</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="college">College / Institution *</label>
+            <input type="text" id="college" name="college" placeholder="Enter institution name" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="reset" type="reset">Reset Form</button>
+        <button class="submit" type="submit">Submit Registration</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("studentForm");
+    const dobInput = document.getElementById("dob");
+    const ageInput = document.getElementById("age");
+    const message = document.getElementById("message");
+
+    // Prevent selecting a future date of birth.
+    dobInput.max = new Date().toISOString().split("T")[0];
+
+    function calculateAge(dateOfBirth) {
+      const today = new Date();
+      const birthDate = new Date(dateOfBirth + "T00:00:00");
+      if (Number.isNaN(birthDate.getTime()) || birthDate > today) return "";
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const hasBirthdayPassed =
+        today.getMonth() > birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate());
+      if (!hasBirthdayPassed) age--;
+      return age;
+    }
+
+    dobInput.addEventListener("change", () => {
+      ageInput.value = dobInput.value ? calculateAge(dobInput.value) : "";
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const formData = Object.fromEntries(new FormData(form).entries());
+      console.log("Student Registration Details:", formData);
+
+      message.textContent = "Registration submitted successfully! (Demo only: details are shown in the browser console.)";
+      message.className = "success";
+      form.reset();
+      ageInput.value = "";
+    });
+
+    form.addEventListener("reset", () => {
+      message.textContent = "";
+      message.className = "";
+      ageInput.value = "";
+    });
+  </script>
+</body>
+</html>
